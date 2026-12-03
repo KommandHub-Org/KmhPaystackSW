@@ -1,7 +1,3 @@
-# 0.10.0-beta.1
-
-- Split payments can now charge the subaccount a percentage of the order total with an optional cap per order. Set **Platform Fee (%)** (`platformFeePercent`) and **Platform Fee Cap** (`platformFeeCap`, in Naira; 0 = no cap) per sales channel. When the percentage is above 0 it replaces the flat Split Payment Transaction Charge; when it is 0 (the default) nothing changes.
-
 # 0.9.0-beta.3
 
 Third pre-release. Still for internal development, QA and sandbox/staging

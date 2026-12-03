@@ -1,7 +1,3 @@
-# 0.10.0-beta.1
-
-- Split-Zahlungen können dem Unterkonto jetzt einen Prozentsatz der Bestellsumme mit optionaler Obergrenze pro Bestellung berechnen. Legen Sie **Plattformgebühr (%)** (`platformFeePercent`) und **Obergrenze der Plattformgebühr** (`platformFeeCap`, in Naira; 0 = keine Obergrenze) pro Verkaufskanal fest. Ist der Prozentsatz größer als 0, ersetzt er die pauschale Transaktionsgebühr für Split-Zahlungen; bei 0 (Standard) ändert sich nichts.
-
 # 0.9.0-beta.3
 
 Dritte Vorabversion. Weiterhin für interne Entwicklung, QA und Sandbox-/
