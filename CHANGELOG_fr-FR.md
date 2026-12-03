@@ -1,3 +1,7 @@
+# 0.10.0-beta.1
+
+- Les paiements divisés peuvent désormais facturer au sous-compte un pourcentage du total de la commande, avec un plafond facultatif par commande. Définissez **Frais de plateforme (%)** (`platformFeePercent`) et **Plafond des frais de plateforme** (`platformFeeCap`, en Naira ; 0 = aucun plafond) par canal de vente. Lorsque le pourcentage est supérieur à 0, il remplace les frais fixes de paiement divisé ; à 0 (par défaut), rien ne change.
+
 # 0.9.0-beta.3
 
 Troisième version préliminaire. Toujours destinée au développement interne, à

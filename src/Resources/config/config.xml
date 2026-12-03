@@ -117,6 +117,40 @@
             </helpText>
         </input-field>
 
+        <input-field type="float">
+            <name>platformFeePercent</name>
+            <label>Platform Fee (%)</label>
+            <label lang="de-DE">Plattformgebühr (%)</label>
+            <label lang="fr-FR">Frais de plateforme (%)</label>
+            <defaultValue>0</defaultValue>
+            <helpText>
+                A percentage of the order total to charge the subaccount, e.g. 1.5 for 1.5%. When set above 0, it replaces the flat Split Payment Transaction Charge. Leave at 0 to use the flat charge.
+            </helpText>
+            <helpText lang="de-DE">
+                Ein Prozentsatz der Bestellsumme, der dem Unterkonto berechnet wird, z. B. 1,5 für 1,5 %. Ist der Wert größer als 0, ersetzt er die pauschale Transaktionsgebühr für Split-Zahlungen. Bei 0 gilt die Pauschalgebühr.
+            </helpText>
+            <helpText lang="fr-FR">
+                Un pourcentage du total de la commande à facturer au sous-compte, par exemple 1,5 pour 1,5 %. Lorsqu'il est supérieur à 0, il remplace les frais fixes de paiement divisé. Laissez 0 pour utiliser les frais fixes.
+            </helpText>
+        </input-field>
+
+        <input-field type="float">
+            <name>platformFeeCap</name>
+            <label>Platform Fee Cap</label>
+            <label lang="de-DE">Obergrenze der Plattformgebühr</label>
+            <label lang="fr-FR">Plafond des frais de plateforme</label>
+            <defaultValue>0</defaultValue>
+            <helpText>
+                The maximum platform fee per order, in Naira (₦), e.g. 1500. Leave at 0 for no cap. Only used when Platform Fee (%) is above 0.
+            </helpText>
+            <helpText lang="de-DE">
+                Die maximale Plattformgebühr pro Bestellung in Naira (₦), z. B. 1500. Bei 0 gibt es keine Obergrenze. Wird nur verwendet, wenn die Plattformgebühr (%) größer als 0 ist.
+            </helpText>
+            <helpText lang="fr-FR">
+                Les frais de plateforme maximaux par commande, en Naira (₦), par exemple 1500. Laissez 0 pour aucun plafond. Utilisé uniquement lorsque les frais de plateforme (%) sont supérieurs à 0.
+            </helpText>
+        </input-field>
+
         <input-field type="single-select">
             <name>paystackChargesBearer</name>
             <options>

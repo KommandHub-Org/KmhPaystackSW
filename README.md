@@ -358,6 +358,8 @@ Configure the plugin under **Extensions → My Extensions → Paystack → Confi
 | `subaccountCode` | text | Split payment subaccount code |
 | `splitCode` | text | Split payment split code |
 | `splitPaymentTransactionCharge` | int | Flat transaction charge for split payments |
+| `platformFeePercent` | float | Percentage of the order total charged to the subaccount; above 0 it replaces the flat charge |
+| `platformFeeCap` | float | Maximum platform fee per order in Naira (0 = no cap) |
 | `paystackChargesBearer` | select | Who bears fees: Account (merchant) or Subaccount |
 | `metaData` | multi-select | Extra order/customer data sent to Paystack |
 | `collectBankData` | bool | Collect customer bank data in the account area |

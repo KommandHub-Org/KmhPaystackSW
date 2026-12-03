@@ -111,8 +111,19 @@ readonly class PayloadBuilder
 
             if (isset($payload['split_code']) || isset($payload['subaccount'])) {
                 $transactionCharge = $this->config->get('splitPaymentTransactionCharge', null, $salesChannelId);
+                $feePercent = (float)$this->config->get('platformFeePercent', 0, $salesChannelId);
 
-                if ($transactionCharge !== null && (int)$transactionCharge > 0) {
+                if ($feePercent > 0) {
+                    // Percentage of the order total, optionally capped (cap 0 = no cap).
+                    $fee = (int)round($payload['amount'] * $feePercent / 100, 0, PHP_ROUND_HALF_UP);
+                    $cap = (float)$this->config->get('platformFeeCap', 0, $salesChannelId);
+
+                    if ($cap > 0) {
+                        $fee = min($fee, PaystackCurrencyHelper::toMinorUnit($cap, $currency->getIsoCode()));
+                    }
+
+                    $payload['transaction_charge'] = $fee;
+                } elseif ($transactionCharge !== null && (int)$transactionCharge > 0) {
                     $payload['transaction_charge'] = PaystackCurrencyHelper::toMinorUnit(
                         (float)$transactionCharge,
                         $currency->getIsoCode()
