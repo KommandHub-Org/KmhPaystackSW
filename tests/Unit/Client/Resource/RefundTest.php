@@ -30,10 +30,10 @@ class RefundTest extends TestCase
 
         $this->httpClient->expects($this->once())
             ->method('post')
-            ->with('/refund', $payload)
+            ->with('/refund', $payload, 'sales-channel-id')
             ->willReturn($response);
 
-        $result = $this->refund->create($payload);
+        $result = $this->refund->create($payload, 'sales-channel-id');
         $this->assertTrue($result['status']);
     }
 

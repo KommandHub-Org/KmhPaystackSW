@@ -54,6 +54,7 @@ class TransactionVerificationProcessorTest extends TestCase
         $currency = $this->createMock(CurrencyEntity::class);
         $currency->method('getIsoCode')->willReturn('NGN');
         $order->method('getCurrency')->willReturn($currency);
+        $order->method('getSalesChannelId')->willReturn('sales-channel-id');
         $transaction->method('getOrder')->willReturn($order);
 
         $calculatedPrice = $this->createMock(CalculatedPrice::class);
@@ -71,7 +72,7 @@ class TransactionVerificationProcessorTest extends TestCase
 
         $this->transactionService->expects($this->once())
             ->method('verify')
-            ->with($reference)
+            ->with($reference, 'sales-channel-id')
             ->willReturn($verificationData);
 
         $result = $this->processor->verify($reference, $transaction, $this->context);

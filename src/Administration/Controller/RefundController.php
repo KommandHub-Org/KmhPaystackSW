@@ -140,7 +140,7 @@ class RefundController extends AbstractController
         }
 
         try {
-            $response = $this->paystack->refunds()->create($payload);
+            $response = $this->paystack->refunds()->create($payload, $salesChannelId);
 
             return new JsonResponse($response);
         } catch (\Throwable $e) {

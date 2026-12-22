@@ -47,7 +47,10 @@ readonly class PaymentProcessor
 
         try {
             $payload = $this->payloadBuilder->build($orderTransaction, $transaction);
-            $response = $this->transactionService->initialize($payload);
+            $response = $this->transactionService->initialize(
+                $payload,
+                $orderTransaction->getOrder()?->getSalesChannelId()
+            );
         } catch (\RuntimeException $exception) {
             $this->logger->error('[Paystack] Failed to build the payment payload.', [
                 'transactionId' => $transactionId,

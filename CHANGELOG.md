@@ -1,3 +1,7 @@
+# Unreleased
+
+- Paystack API keys can now be set per sales channel, so each channel can take payments into its own Paystack account. Payment initialization, verification on return, admin refunds and webhook signature checks all use the keys (and Sandbox Mode setting) of the order's sales channel; webhooks that match no order are checked with the default keys. An order is marked paid when the customer returns from Paystack, so a channel whose webhook points elsewhere still works.
+
 # 0.9.0-beta.3
 
 Third pre-release. Still for internal development, QA and sandbox/staging

@@ -16,6 +16,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Kommandhub\PaystackSW\Logging\ConfigurableLogger;
 use Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionEntity;
+use Shopware\Core\Checkout\Order\OrderEntity;
 use Shopware\Core\Checkout\Payment\Cart\PaymentTransactionStruct;
 use Shopware\Core\Checkout\Payment\PaymentException;
 use Shopware\Core\Framework\Context;
@@ -54,6 +55,9 @@ class PaymentProcessorTest extends TestCase
         $transactionStruct->method('getOrderTransactionId')->willReturn($transactionId);
 
         $orderTransaction = $this->createMock(OrderTransactionEntity::class);
+        $order = new OrderEntity();
+        $order->setSalesChannelId('sales-channel-id');
+        $orderTransaction->method('getOrder')->willReturn($order);
         $this->orderTransactionService->expects($this->once())
             ->method('readOneById')
             ->with($transactionId, $this->context)
@@ -75,7 +79,7 @@ class PaymentProcessorTest extends TestCase
         ];
         $this->transactionService->expects($this->once())
             ->method('initialize')
-            ->with($payload)
+            ->with($payload, 'sales-channel-id')
             ->willReturn($response);
 
         $result = $this->processor->process($transactionStruct, $this->context);

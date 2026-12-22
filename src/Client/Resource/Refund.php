@@ -18,9 +18,9 @@ class Refund extends ApiResource
      *
      * @throws PaystackException
      */
-    public function create(array $payload): array
+    public function create(array $payload, ?string $salesChannelId = null): array
     {
-        return $this->response($this->httpClient->post('/refund', $payload));
+        return $this->response($this->httpClient->post('/refund', $payload, $salesChannelId));
     }
 
     /**

@@ -102,7 +102,7 @@ class RefundControllerTest extends TestCase
                 'reason' => 'Customer request',
                 'customer_note' => 'Please refund to original source',
                 'merchant_note' => 'Approved by support',
-            ])
+            ], 'sales-channel-id')
             ->willReturn($expectedResponse);
 
         $this->orderTransactionService->method('findOneByPaystackReference')
