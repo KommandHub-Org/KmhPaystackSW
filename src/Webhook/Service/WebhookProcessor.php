@@ -35,7 +35,7 @@ class WebhookProcessor
      */
     public function process(Request $request, Context $context): void
     {
-        $this->signatureValidator->validate($request);
+        $this->signatureValidator->validate($request, $context);
 
         $payload = json_decode((string)$request->getContent(), true);
 

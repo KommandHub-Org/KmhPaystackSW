@@ -34,10 +34,10 @@ class TransactionServiceTest extends TestCase
 
         $this->transactionResource->expects($this->once())
             ->method('initialize')
-            ->with($payload)
+            ->with($payload, 'sales-channel-id')
             ->willReturn($expectedResponse);
 
-        $response = $this->transactionService->initialize($payload);
+        $response = $this->transactionService->initialize($payload, 'sales-channel-id');
 
         $this->assertEquals($expectedResponse, $response);
     }
@@ -49,10 +49,10 @@ class TransactionServiceTest extends TestCase
 
         $this->transactionResource->expects($this->once())
             ->method('verify')
-            ->with($reference)
+            ->with($reference, 'sales-channel-id')
             ->willReturn($expectedResponse);
 
-        $response = $this->transactionService->verify($reference);
+        $response = $this->transactionService->verify($reference, 'sales-channel-id');
 
         $this->assertEquals($expectedResponse, $response);
     }

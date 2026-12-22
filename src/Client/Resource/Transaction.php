@@ -18,9 +18,9 @@ class Transaction extends ApiResource
      *
      * @throws PaystackException
      */
-    public function initialize(array $payload): array
+    public function initialize(array $payload, ?string $salesChannelId = null): array
     {
-        return $this->response($this->httpClient->post('/transaction/initialize', $payload));
+        return $this->response($this->httpClient->post('/transaction/initialize', $payload, $salesChannelId));
     }
 
     /**
@@ -30,9 +30,9 @@ class Transaction extends ApiResource
      *
      * @throws PaystackException
      */
-    public function verify(string $reference): array
+    public function verify(string $reference, ?string $salesChannelId = null): array
     {
-        return $this->response($this->httpClient->get("/transaction/verify/{$reference}"));
+        return $this->response($this->httpClient->get("/transaction/verify/{$reference}", [], $salesChannelId));
     }
 
     /**

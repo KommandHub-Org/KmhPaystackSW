@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kommandhub\PaystackSW\Tests\Integration\Webhook\Controller;
 
+use Kommandhub\PaystackSW\Checkout\Payment\Service\OrderTransactionService;
 use Kommandhub\PaystackSW\Logging\ConfigurableLogger;
 use Kommandhub\PaystackSW\Setting\Service\Config;
 use Kommandhub\PaystackSW\Webhook\Service\WebhookEventFactory;
@@ -34,7 +35,10 @@ class WebhookControllerTest extends TestCase
     protected function setUp(): void
     {
         $this->config = $this->createMock(Config::class);
-        $this->signatureValidator = new WebhookSignatureValidator($this->config);
+        $this->signatureValidator = new WebhookSignatureValidator(
+            $this->config,
+            $this->createMock(OrderTransactionService::class)
+        );
         $this->eventDispatcher = $this->createMock(EventDispatcherInterface::class);
         $this->logger = $this->createMock(ConfigurableLogger::class);
         $this->eventFactory = $this->createMock(WebhookEventFactory::class);

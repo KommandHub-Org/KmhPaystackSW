@@ -52,7 +52,10 @@ readonly class TransactionVerificationProcessor implements TransactionVerificati
         OrderTransactionEntity $transaction
     ): array {
         try {
-            return $this->transactionService->verify($reference);
+            return $this->transactionService->verify(
+                $reference,
+                $transaction->getOrder()?->getSalesChannelId()
+            );
         } catch (\Throwable $e) {
             $this->logger->error('[Paystack] Verification API failure.', [
                 'transactionId' => $transaction->getId(),

@@ -30,10 +30,10 @@ class TransactionTest extends TestCase
 
         $this->httpClient->expects($this->once())
             ->method('post')
-            ->with('/transaction/initialize', $payload)
+            ->with('/transaction/initialize', $payload, 'sales-channel-id')
             ->willReturn($response);
 
-        $result = $this->transaction->initialize($payload);
+        $result = $this->transaction->initialize($payload, 'sales-channel-id');
         $this->assertTrue($result['status']);
     }
 
@@ -45,10 +45,10 @@ class TransactionTest extends TestCase
 
         $this->httpClient->expects($this->once())
             ->method('get')
-            ->with("/transaction/verify/{$reference}")
+            ->with("/transaction/verify/{$reference}", [], 'sales-channel-id')
             ->willReturn($response);
 
-        $result = $this->transaction->verify($reference);
+        $result = $this->transaction->verify($reference, 'sales-channel-id');
         $this->assertTrue($result['status']);
     }
 
